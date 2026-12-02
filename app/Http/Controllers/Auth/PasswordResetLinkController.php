@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use App\Models\User;
 use App\Mail\SendOtpMail;
-use App\Rules\Turnstile;
 
 
 class PasswordResetLinkController extends Controller
@@ -32,7 +31,6 @@ class PasswordResetLinkController extends Controller
     {
         $request->validate([
             'email' => 'required|email',
-            'cf-turnstile-response' => ['required', 'string', new Turnstile], // <-- [2] TAMBAHKAN RULE
         ]);
 
 

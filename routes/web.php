@@ -163,33 +163,29 @@ Route::prefix('participant')->name('participant.')->group(function () {
 
     // ROUTE QUIZ
     Route::get('quiz/{id}', [QuizController::class, 'show'])->name('quiz.show');
-    Route::post('quiz/{id}/start', [QuizController::class, 'start'])->name('quiz.start');
+    Route::post('quiz/{id}/start', [QuizController::class, 'start']);
     Route::get('quiz/session/{attemptId}', [QuizController::class, 'take'])->name('quiz.take');
     Route::post('quiz/session/{attemptId}/submit', [QuizController::class, 'submit'])->name('quiz.submit');
     Route::get('quiz/result/{attemptId}', [QuizController::class, 'result'])->name('quiz.result');
     Route::get('/kelas/{kelasId}/quiz', [QuizListController::class, 'kelas'])->name('participant.quiz.kelas');
-Route::get('/program/{programId}/quiz', [QuizListController::class, 'program'])->name('participant.quiz.program');
-Route::post('/participant/quiz/{id}/start', [QuizController::class, 'start'])
-    ->name('participant.quiz.start');
-Route::post('quiz/{attemptId}/start', [QuizController::class, 'start'])->name('participant.quiz.start');
+    Route::get('/program/{programId}/quiz', [QuizListController::class, 'program'])->name('participant.quiz.program');
+    Route::post('/participant/quiz/{id}/start', [QuizController::class, 'start']);
+    Route::post('quiz/{attemptId}/start', [QuizController::class, 'start'])->name('participant.quiz.start');
 
 });
 Route::prefix('participant')->name('participant.')->middleware(['auth'])->group(function () {
 
     Route::get('essay/{id}', [EssayExamController::class, 'show'])->name('essay.show');
-    Route::post('essay/{id}/start', [EssayExamController::class, 'start'])->name('essay.start');
+    Route::post('essay/{id}/start', [EssayExamController::class, 'start']);
 
     Route::get('essay/session/{submissionId}', [EssayExamController::class, 'take'])->name('essay.take');
     Route::post('essay/session/{submissionId}/submit', [EssayExamController::class, 'submit'])->name('essay.submit');
 
-    Route::get('essay/result/{submissionId}', [EssayExamController::class, 'result'])->name('essay.result');
+    Route::get('essay/result/{submissionId}', [EssayExamController::class, 'result']);
 
     Route::get('/participant/essay/{exam}/preview', [EssayExamController::class, 'preview'])->name('participant.essay.preview');
-Route::get('/participant/essay/{exam}/result', [EssayExamController::class, 'result'])->name('participant.essay.result');
-// Routes untuk Essay
-Route::get('/participant/essay/{exam}/preview', [EssayExamController::class, 'preview'])->name('participant.essay.preview');
-Route::get('/participant/essay/{submission}/result', [EssayExamController::class, 'result'])->name('participant.essay.result');
-Route::post('/participant/essay/{exam}/start', [EssayExamController::class, 'start'])->name('participant.essay.start');
+    Route::get('/participant/essay/{submission}/result', [EssayExamController::class, 'result'])->name('participant.essay.result');
+    Route::post('/participant/essay/{exam}/start', [EssayExamController::class, 'start'])->name('participant.essay.start');
 });
 
 // Routes untuk Essay Exam Participant
@@ -198,7 +194,6 @@ Route::prefix('participant')->middleware(['auth'])->group(function () {
     Route::get('/essay/{submission}/result', [EssayExamController::class, 'result'])->name('participant.essay.result');
     Route::post('/essay/{exam}/start', [EssayExamController::class, 'start'])->name('participant.essay.start');
 
-        Route::get('/essay/{exam}/preview', [EssayExamController::class, 'preview'])->name('participant.essay.preview');
     Route::post('/essay/{submission}/auto-save', [EssayExamController::class, 'autoSave'])->name('participant.essay.autoSave');
     Route::get('/essay/{submission}/check-time', [EssayExamController::class, 'checkTime'])->name('participant.essay.checkTime');
     Route::post('/essay/{exam}/reset', [EssayExamController::class, 'reset'])->name('participant.essay.reset');
@@ -227,14 +222,12 @@ Route::middleware(['auth'])->prefix('participant')->name('participant.')->group(
 });
 Route::prefix('participant')->middleware(['auth'])->group(function () {
     // Print seluruh progress program
-    Route::get('progress/{programId}/print', [ProgressController::class, 'printProgram'])
-        ->name('participant.progress.print');
-        // routes/web.php atau routes/participant.php
+    Route::get('progress/{programId}/print', [ProgressController::class, 'printProgram']);
 
-Route::prefix('progress')->group(function () {
-    Route::get('/program/{programId}/print', [ProgressController::class, 'previewPDF'])->name('participant.progress.preview-pdf');
-    Route::get('/program/{programId}/download', [ProgressController::class, 'downloadPDF'])->name('participant.progress.download-pdf');
-});
+    Route::prefix('progress')->group(function () {
+        Route::get('/program/{programId}/print', [ProgressController::class, 'previewPDF']);
+        Route::get('/program/{programId}/download', [ProgressController::class, 'downloadPDF']);
+    });
 });
 
 // routes/web.php atau routes/participant.php
@@ -453,9 +446,9 @@ Route::prefix('adminprogram')->name('adminprogram.')->group(function () {
 });
 // web.php
 Route::prefix('eraport')->group(function () {
-    Route::get('/', [ERaportController::class, 'index'])->name('adminprogram.eraport.index');
+    Route::get('/', [ERaportController::class, 'index']);
     Route::get('/program/{programId}', [ERaportController::class, 'program'])->name('adminprogram.eraport.program');
-    Route::get('/program/{programId}/kelas/{kelasId}', [ERaportController::class, 'show'])->name('adminprogram.eraport.show');
+    Route::get('/program/{programId}/kelas/{kelasId}', [ERaportController::class, 'show']);
     // ... routes lainnya
 });
 
@@ -1036,14 +1029,14 @@ Route::prefix('adminprogram')->name('adminprogram.')->group(function () {
 
     // Lihat & input nilai peserta per kelas
     Route::get('program/{programId}/kelas/{kelasId}/eraport', [EraportController::class, 'show'])->name('eraport.show');
-    Route::post('program/{programId}/kelas/{kelasId}/eraport', [EraportController::class, 'storeScore'])->name('eraport.storeScore');
+    Route::post('program/{programId}/kelas/{kelasId}/eraport', [EraportController::class, 'storeScore']);
 
     // Edit bobot per kelas
-    Route::get('program/{programId}/kelas/{kelasId}/eraport/weight', [EraportController::class, 'editWeight'])->name('eraport.editWeight');
+    Route::get('program/{programId}/kelas/{kelasId}/eraport/weight', [EraportController::class, 'editWeight']);
     Route::post('program/{programId}/kelas/{kelasId}/eraport/weight', [EraportController::class, 'updateWeight'])->name('eraport.updateWeight');
 
     // Kolom custom
-    Route::get('program/{programId}/kelas/{kelasId}/eraport/custom-column', [EraportController::class, 'createCustomColumn'])->name('eraport.createCustomColumn');
+    Route::get('program/{programId}/kelas/{kelasId}/eraport/custom-column', [EraportController::class, 'createCustomColumn']);
     Route::post('program/{programId}/kelas/{kelasId}/eraport/custom-column', [EraportController::class, 'storeCustomColumn'])->name('eraport.storeCustomColumn');
 });
 
@@ -1061,14 +1054,14 @@ Route::prefix('adminprogram/raport')->name('adminprogram.raport.')->group(functi
     Route::get('/{kelasId}', [AdminRaportController::class, 'show'])->name('show'); // route show
 });
 Route::prefix('adminprogram/eraport')->name('adminprogram.eraport.')->group(function () {
-    Route::get('/{programId}/{kelasId}/input-nilai', [EraportController::class, 'editScore'])->name('editScore');
-    Route::post('/{programId}/{kelasId}/store-score', [EraportController::class, 'storeScore'])->name('storeScore');
+    Route::get('/{programId}/{kelasId}/input-nilai', [EraportController::class, 'editScore']);
+    Route::post('/{programId}/{kelasId}/store-score', [EraportController::class, 'storeScore']);
 
     // Optional, routes untuk edit bobot & tambah kolom custom
     Route::get('/{programId}/{kelasId}/edit-weight', [EraportController::class, 'editWeight'])->name('editWeight');
     Route::get('/{programId}/{kelasId}/create-custom-column', [EraportController::class, 'createCustomColumn'])->name('createCustomColumn');
 
-        Route::get('{program}/{kelas}/edit', [EraportController::class, 'editScore'])->name('editScore');
+    Route::get('{program}/{kelas}/edit', [EraportController::class, 'editScore'])->name('editScore');
     Route::post('{program}/{kelas}/store', [EraportController::class, 'storeScore'])->name('storeScore');
 
 });
@@ -1320,9 +1313,9 @@ Route::prefix('instructor')->name('instructor.')->group(function () {
     Route::post('kelas/{kelas}/modules', [ModuleControllerIN::class, 'store'])->name('modules.store');
 
     // Edit, update, delete modul (opsional)
-    Route::get('modules/{id}/edit', [ModuleControllerIN::class, 'edit'])->name('modules.edit');
-    Route::put('modules/{id}', [ModuleControllerIN::class, 'update'])->name('modules.update');
-    Route::delete('modules/{id}', [ModuleControllerIN::class, 'destroy'])->name('modules.destroy');
+    Route::get('modules/{id}/edit', [ModuleControllerIN::class, 'edit']);
+    Route::put('modules/{id}', [ModuleControllerIN::class, 'update']);
+    Route::delete('modules/{id}', [ModuleControllerIN::class, 'destroy']);
 });
 
 
@@ -1447,10 +1440,10 @@ Route::prefix('instructor/quiz')->name('instructor.quiz.')->middleware('auth')->
     Route::get('/', [InstructorQuizController::class, 'index'])->name('index');
 
     // Form create
-    Route::get('/create', [InstructorQuizController::class, 'create'])->name('create');
+    Route::get('/create', [InstructorQuizController::class, 'create']);
 
     // Store quiz baru
-    Route::post('/', [InstructorQuizController::class, 'store'])->name('store');
+    Route::post('/', [InstructorQuizController::class, 'store']);
 
     // Edit quiz
     Route::get('/{id}/edit', [InstructorQuizController::class, 'edit'])->name('edit');
@@ -1528,8 +1521,7 @@ Route::prefix('instructor')->name('instructor.')->middleware(['auth'])->group(fu
     // ... route kelas lainnya
 
     // Export presensi kelas
-    Route::get('presensi/{kelas}/export', [\App\Http\Controllers\Instructor\PresensiControllerIN::class, 'exportKelas'])
-        ->name('presensi.exportKelas');
+    Route::get('presensi/{kelas}/export', [\App\Http\Controllers\Instructor\PresensiControllerIN::class, 'exportKelas']);
 });
 
 

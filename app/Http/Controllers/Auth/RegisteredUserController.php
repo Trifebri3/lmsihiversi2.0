@@ -13,7 +13,6 @@ use Illuminate\Validation\Rules;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\SendOtpMail;
-use App\Rules\Turnstile;
 
 
 class RegisteredUserController extends Controller
@@ -30,7 +29,6 @@ class RegisteredUserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            'cf-turnstile-response' => ['required', 'string', new Turnstile],
         ]);
 
         // Generate OTP

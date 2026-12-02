@@ -85,17 +85,6 @@
         @endif
     </div>
 
-    <!-- Cloudflare Turnstile -->
-    <div class="mb-6">
-        <div class="cf-turnstile" data-sitekey="{{ env('TURNSTILE_SITE_KEY') }}"></div>
-        @error('cf-turnstile-response')
-            <p class="mt-2 text-sm text-red-600 dark:text-red-400 flex items-center">
-                <i class="fas fa-exclamation-circle mr-2"></i>
-                {{ $message }}
-            </p>
-        @enderror
-    </div>
-
     <button type="submit" class="w-full py-3 px-4 bg-primary-600 hover:bg-primary-700 focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 text-white font-medium rounded-lg transition-all duration-200 transform hover:scale-105 focus:scale-105 mb-4">
         <i class="fas fa-sign-in-alt mr-2"></i>
         {{ __('Masuk') }}
