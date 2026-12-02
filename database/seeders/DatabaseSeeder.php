@@ -15,11 +15,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        if (\App\Models\Provinsi::count() === 0) {
+            $this->call(ProvinsiSeeder::class);
+        }
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            DemoUserSeeder::class,
+            DemoLmsSeeder::class,
         ]);
     }
 }

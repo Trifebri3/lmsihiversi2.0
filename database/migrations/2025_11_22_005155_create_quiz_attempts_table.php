@@ -19,6 +19,8 @@ public function up(): void
         $table->timestamp('started_at');
         $table->timestamp('finished_at')->nullable();
         $table->decimal('score', 5, 2)->default(0); // Nilai (contoh: 85.50)
+        $table->text('admin_feedback')->nullable();
+        $table->timestamp('graded_at')->nullable();
 
         $table->timestamps();
     });
