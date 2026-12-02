@@ -139,12 +139,14 @@ public function index(Request $request)
     private function getProgramStatus($program)
     {
         $now = now();
+        $start = $program->waktu_mulai ?? $program->tanggal_mulai;
+        $end = $program->waktu_selesai ?? $program->tanggal_selesai;
 
-        if (!$program->tanggal_mulai || !$program->tanggal_selesai) {
+        if (!$start || !$end) {
             return 'Self-Paced';
-        } elseif ($now->between($program->tanggal_mulai, $program->tanggal_selesai)) {
+        } elseif ($now->between($start, $end)) {
             return 'Berlangsung';
-        } elseif ($now->lt($program->tanggal_mulai)) {
+        } elseif ($now->lt($start)) {
             return 'Akan Datang';
         } else {
             return 'Selesai';

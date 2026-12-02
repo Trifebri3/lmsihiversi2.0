@@ -25,8 +25,8 @@ class Program extends Model
     public function scopeActive($query)
     {
         $today = now();
-        return $query->where('tanggal_mulai', '<=', $today)
-                     ->where('tanggal_selesai', '>=', $today);
+        return $query->where('waktu_mulai', '<=', $today)
+                     ->where('waktu_selesai', '>=', $today);
     }
 
     public function users()
@@ -52,17 +52,17 @@ class Program extends Model
 
     public function assignments()
     {
-        return $this->hasMany(Assignment::class);
+        return $this->hasManyThrough(Assignment::class, Kelas::class, 'program_id', 'kelas_id');
     }
 
     public function exams()
     {
-        return $this->hasMany(EssayExam::class);
+        return $this->hasManyThrough(EssayExam::class, Kelas::class, 'program_id', 'kelas_id');
     }
 
     public function essayExams()
     {
-        return $this->hasMany(\App\Models\EssayExam::class, 'program_id');
+        return $this->hasManyThrough(\App\Models\EssayExam::class, Kelas::class, 'program_id', 'kelas_id');
     }
 
     /**
